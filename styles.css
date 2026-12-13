@@ -167,6 +167,52 @@ body {
   border-color: var(--sand-gold-bright);
 }
 
+.sound-toggle {
+  padding: 0 12px 0 10px;
+  gap: 6px;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.sound-toggle:hover {
+  transform: translateY(-1px) scale(1.03);
+}
+
+.sound-toggle:active {
+  transform: scale(0.96);
+}
+
+.sound-toggle.is-playing {
+  background: rgba(16, 56, 74, 0.72);
+  border-color: var(--sand-gold-bright);
+  color: var(--sand-gold);
+}
+
+.sound-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.sound-icon--on {
+  display: none;
+}
+
+.sound-toggle.is-playing .sound-icon--off {
+  display: none;
+}
+
+.sound-toggle.is-playing .sound-icon--on {
+  display: block;
+}
+
+.sound-label {
+  line-height: 1;
+}
+
 .lang-toggle {
   padding: 0 4px;
   gap: 2px;
