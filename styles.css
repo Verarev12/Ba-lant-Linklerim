@@ -1,0 +1,771 @@
+/* ==========================================================================
+   Shark Girl (@violetwitchpera) — Coastal Sanctuary Link-in-Bio
+   Design tokens & responsive styles
+   ========================================================================== */
+
+:root {
+  /* Coastal sanctuary & Shark Girl harmonized palette */
+  --ocean-deep: #0b2231;
+  --ocean-glass: rgba(11, 34, 49, 0.48);
+  --ocean-glass-hover: rgba(13, 44, 62, 0.64);
+  --ocean-glass-strong: rgba(10, 30, 44, 0.76);
+
+  --sand-gold: #f5dfb0;
+  --sand-gold-soft: rgba(245, 223, 176, 0.42);
+  --sand-gold-bright: rgba(255, 238, 198, 0.78);
+  --seafoam-mint: #5ce1c6;
+
+  --ink-primary: #fffdf8;
+  --ink-secondary: rgba(242, 249, 250, 0.88);
+  --ink-muted: rgba(226, 240, 244, 0.74);
+
+  /* Typography */
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Geometry & depth */
+  --radius-pill: 9999px;
+  --shadow-card: 0 10px 28px rgba(5, 21, 32, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --shadow-card-hover: 0 16px 36px rgba(5, 21, 32, 0.36), inset 0 1px 0 rgba(255, 252, 240, 0.28);
+  --shadow-avatar: 0 14px 34px rgba(6, 22, 34, 0.42);
+  --ease-spring: cubic-bezier(0.22, 1.25, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  color: var(--ink-primary);
+  background-color: var(--ocean-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow-x: hidden;
+  padding: 76px 20px 44px;
+}
+
+/* Fixed painted sanctuary background layer (mobile-safe alternative to background-attachment: fixed) */
+.sanctuary-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background-image: url('./assets/bg-sanctuary.jpg');
+  background-size: cover;
+  background-position: center 46%;
+  background-repeat: no-repeat;
+  transform: scale(1.015);
+  will-change: transform;
+}
+
+/* Soft atmospheric scrim: preserves sunlit sandstone arches & corals while guaranteeing text contrast */
+.sanctuary-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 64% at 50% 46%, rgba(8, 29, 42, 0.42) 0%, rgba(8, 26, 39, 0.24) 62%, rgba(7, 20, 31, 0.46) 100%),
+    linear-gradient(180deg, rgba(10, 29, 41, 0.28) 0%, rgba(10, 33, 46, 0.14) 36%, rgba(8, 26, 38, 0.42) 100%);
+}
+
+/* Subtle drifting ocean bubbles */
+.lagoon-bubbles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.55), rgba(167, 240, 232, 0.14) 60%, rgba(255, 255, 255, 0.04) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  opacity: 0;
+  animation: riseBubble var(--dur, 16s) linear var(--delay, 0s) infinite;
+}
+
+.bubble--1 { left: 16%; width: 8px; height: 8px; --dur: 15s; --delay: 0s; }
+.bubble--2 { left: 32%; width: 12px; height: 12px; --dur: 19s; --delay: 3.5s; }
+.bubble--3 { left: 48%; width: 6px; height: 6px; --dur: 14s; --delay: 7s; }
+.bubble--4 { left: 63%; width: 10px; height: 10px; --dur: 17s; --delay: 1.8s; }
+.bubble--5 { left: 77%; width: 7px; height: 7px; --dur: 16s; --delay: 5.2s; }
+.bubble--6 { left: 24%; width: 5px; height: 5px; --dur: 13s; --delay: 9.4s; }
+.bubble--7 { left: 56%; width: 14px; height: 14px; --dur: 21s; --delay: 11s; }
+
+@keyframes riseBubble {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.52;
+  }
+  50% {
+    transform: translate3d(10px, -46vh, 0) scale(1);
+    opacity: 0.42;
+  }
+  88% {
+    opacity: 0.26;
+  }
+  100% {
+    transform: translate3d(-8px, -95vh, 0) scale(1.08);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Top Utility Controls (TR/EN Switch & Copy Share Link)
+   ========================================================================== */
+
+.top-controls {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  background: var(--ocean-glass);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  border: 1px solid var(--sand-gold-soft);
+  border-radius: var(--radius-pill);
+  color: var(--ink-primary);
+  box-shadow: 0 6px 18px rgba(5, 20, 30, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.22s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.control-pill:hover {
+  background: var(--ocean-glass-hover);
+  border-color: var(--sand-gold-bright);
+}
+
+.lang-toggle {
+  padding: 0 4px;
+  gap: 2px;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.lang-option {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  color: var(--ink-muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-option.is-active {
+  background: rgba(245, 223, 176, 0.22);
+  color: var(--ink-primary);
+}
+
+.share-btn {
+  width: 36px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.share-btn:hover {
+  transform: translateY(-1px) scale(1.04);
+}
+
+.share-btn:active {
+  transform: scale(0.96);
+}
+
+.share-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ==========================================================================
+   Main Centered Bio Stage (Honoring SueydaBio's airy single-column harmony)
+   ========================================================================== */
+
+.bio-stage {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  animation: stageEnter 0.7s var(--ease-smooth) both;
+}
+
+@keyframes stageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Profile Header & Live Animated Shark Girl Avatar
+   ========================================================================== */
+
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+  width: 100%;
+}
+
+.avatar-wrap {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.avatar-trigger {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  padding: 0;
+  border: 2.5px solid rgba(250, 236, 202, 0.78);
+  background: radial-gradient(circle at 50% 34%, rgba(235, 248, 250, 0.96) 0%, rgba(169, 223, 224, 0.9) 52%, rgba(24, 72, 92, 0.94) 100%);
+  box-shadow: var(--shadow-avatar), 0 0 0 6px rgba(12, 38, 54, 0.28);
+  overflow: hidden;
+  cursor: pointer;
+  display: block;
+  transition: transform 0.28s var(--ease-spring), border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.avatar-trigger:hover {
+  transform: translateY(-3px) scale(1.04);
+  border-color: #fff6df;
+  box-shadow: 0 18px 40px rgba(5, 22, 34, 0.48), 0 0 0 7px rgba(245, 223, 176, 0.22);
+}
+
+.avatar-trigger:active {
+  transform: scale(0.97);
+}
+
+.avatar-trigger.is-popping {
+  animation: avatarPop 0.36s var(--ease-spring);
+}
+
+@keyframes avatarPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.07) rotate(-2deg); }
+  70% { transform: scale(0.98) rotate(1.5deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.avatar-sprite {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.06s linear;
+}
+
+.avatar-sprite.is-visible {
+  opacity: 1;
+}
+
+/* Ephemeral coastal speech bubble when visitor taps Shark Girl */
+.shark-quote {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px) scale(0.94);
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: var(--ocean-glass-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--sand-gold-soft);
+  color: var(--ink-primary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  max-width: min(86vw, 310px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 10px 26px rgba(5, 18, 28, 0.36);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.28s var(--ease-spring);
+  z-index: 20;
+}
+
+.shark-quote::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: rgba(10, 30, 44, 0.78);
+}
+
+.shark-quote.is-shown {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.profile-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.5vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--ink-primary);
+  text-shadow: 0 3px 16px rgba(6, 22, 34, 0.56);
+  margin-bottom: 4px;
+}
+
+.profile-handle {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--sand-gold);
+  text-shadow: 0 2px 10px rgba(6, 22, 34, 0.65);
+  margin-bottom: 14px;
+}
+
+.profile-bio {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  text-shadow: 0 2px 12px rgba(6, 22, 34, 0.68);
+  max-width: 440px;
+}
+
+.profile-subbio {
+  margin-top: 4px;
+  font-size: 0.86rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  text-shadow: 0 2px 10px rgba(6, 22, 34, 0.72);
+  max-width: 440px;
+}
+
+/* ==========================================================================
+   Translucent Pill Link Cards (SueydaBio layout + tactile sea-glass craft)
+   ========================================================================== */
+
+.links-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.link-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 68px;
+  padding: 10px 68px;
+  background: var(--ocean-glass);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1.5px solid var(--sand-gold-soft);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition:
+    transform 0.24s var(--ease-spring),
+    background-color 0.24s ease,
+    border-color 0.24s ease,
+    box-shadow 0.26s ease;
+  opacity: 0;
+  animation: pillRise 0.55s var(--ease-smooth) forwards;
+}
+
+.link-pill:nth-child(1) { animation-delay: 0.08s; }
+.link-pill:nth-child(2) { animation-delay: 0.16s; }
+.link-pill:nth-child(3) { animation-delay: 0.24s; }
+
+@keyframes pillRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Soft diagonal sunlit glass sheen on hover */
+.link-pill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 248, 228, 0.14) 48%, transparent 72%);
+  transform: translateX(-110%);
+  transition: transform 0.65s var(--ease-smooth);
+  pointer-events: none;
+}
+
+.link-pill:hover,
+.link-pill:focus-visible {
+  transform: translateY(-2px) scale(1.016);
+  background: var(--ocean-glass-hover);
+  border-color: var(--sand-gold-bright);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.link-pill:hover::after,
+.link-pill:focus-visible::after {
+  transform: translateX(110%);
+}
+
+.link-pill:active {
+  transform: translateY(0) scale(0.992);
+}
+
+/* Left circular Shark Girl pose medallion */
+.link-thumb {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid rgba(248, 234, 198, 0.55);
+  background: #1c2234;
+  box-shadow: 0 4px 12px rgba(4, 15, 24, 0.34);
+  flex-shrink: 0;
+  transition: transform 0.28s var(--ease-spring), border-color 0.24s ease;
+}
+
+.link-pill:hover .link-thumb,
+.link-pill:focus-visible .link-thumb {
+  transform: translateY(-50%) scale(1.07);
+  border-color: #fff6df;
+}
+
+.thumb-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+}
+
+.thumb-frame--active {
+  opacity: 0;
+}
+
+.link-pill:hover .thumb-frame--idle,
+.link-pill:focus-visible .thumb-frame--idle {
+  opacity: 0;
+}
+
+.link-pill:hover .thumb-frame--active,
+.link-pill:focus-visible .thumb-frame--active {
+  opacity: 1;
+}
+
+/* Centered label + subtle handle */
+.link-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.2;
+  position: relative;
+  z-index: 2;
+}
+
+.link-title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+}
+
+.link-handle {
+  margin-top: 2px;
+  font-size: 0.77rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease;
+}
+
+.link-pill:hover .link-handle,
+.link-pill:focus-visible .link-handle {
+  color: var(--sand-gold);
+}
+
+/* Right balanced platform glyph + subtle hover glide */
+.link-badge {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(245, 223, 176, 0.84);
+  background: rgba(255, 255, 255, 0.06);
+  transition: transform 0.24s var(--ease-spring), color 0.2s ease, background-color 0.2s ease;
+}
+
+.link-badge svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.link-pill:hover .link-badge,
+.link-pill:focus-visible .link-badge {
+  transform: translateY(-50%) translateX(2px) scale(1.06);
+  color: var(--ink-primary);
+  background: rgba(245, 223, 176, 0.16);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  margin-top: 38px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(248, 241, 222, 0.84);
+  text-shadow: 0 2px 10px rgba(5, 19, 29, 0.78);
+}
+
+/* ==========================================================================
+   Wide Desktop Shoreline Mascot (Subtle Shark Girl full-body cameo)
+   ========================================================================== */
+
+.mascot-dock {
+  display: none;
+}
+
+@media (min-width: 1180px) and (min-height: 620px) {
+  .mascot-dock {
+    display: block;
+    position: fixed;
+    right: 36px;
+    bottom: 18px;
+    z-index: 12;
+    width: 126px;
+    height: 220px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    filter: drop-shadow(0 12px 18px rgba(4, 17, 26, 0.45));
+    animation: gentleFloat 4.8s ease-in-out infinite;
+    transition: transform 0.26s var(--ease-spring);
+  }
+
+  .mascot-dock:hover {
+    transform: translateY(-5px) scale(1.04);
+  }
+
+  .mascot-sprite {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.06s linear;
+  }
+
+  .mascot-sprite.is-visible {
+    opacity: 1;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ==========================================================================
+   Share Toast Feedback
+   ========================================================================== */
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(14px);
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--ocean-glass-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--sand-gold-soft);
+  color: var(--ink-primary);
+  font-size: 0.84rem;
+  font-weight: 500;
+  box-shadow: 0 10px 28px rgba(5, 18, 28, 0.36);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 40;
+  transition: opacity 0.24s ease, transform 0.26s var(--ease-spring);
+}
+
+.toast.is-shown {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   Accessibility & Focus States
+   ========================================================================== */
+
+:focus-visible {
+  outline: 2px solid var(--seafoam-mint);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Responsive Refinements
+   ========================================================================== */
+
+@media (max-width: 520px) {
+  body {
+    padding: 72px 16px 36px;
+  }
+
+  .top-controls {
+    top: 14px;
+    right: 14px;
+  }
+
+  .avatar-trigger {
+    width: 102px;
+    height: 102px;
+  }
+
+  .profile-header {
+    margin-bottom: 26px;
+  }
+
+  .profile-bio {
+    font-size: 0.94rem;
+  }
+
+  .profile-subbio {
+    font-size: 0.82rem;
+  }
+
+  .link-pill {
+    min-height: 64px;
+    padding: 10px 62px;
+  }
+
+  .link-thumb {
+    left: 8px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .link-title {
+    font-size: 1.04rem;
+  }
+
+  .link-badge {
+    right: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble,
+  .mascot-dock,
+  .bio-stage,
+  .link-pill {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .link-pill,
+  .link-thumb,
+  .link-badge,
+  .avatar-trigger,
+  .control-pill,
+  .shark-quote,
+  .toast {
+    transition-duration: 0.01ms !important;
+  }
+}
